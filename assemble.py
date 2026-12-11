@@ -81,7 +81,7 @@ def narr_text(k,ss,ee): return NT[(k,ss)]
 if __name__=='__main__':
     which=sys.argv[1]
     if which=='A':
-        build('Short_A_school',['A1','A2','A3','A4','A5','A6','A7'],[],[(0,51.67,0)],[('march',0,35.538,-10),('dread',35.538,60,-5)])
+        build('Short_A_school',['A3','A4','A5','A6','A7'],[],[(14.144,51.67,0)],[('march',0,21.394,-10),('dread',21.394,60,-5)])
     if which=='B':
         o=[0,12.06,24.06,31.48]
         build('Short_B_tests',['B1','B2','B3','B4'],[('v25',5.17,None,12.06+3.2),('v26',0,None,24.06+1.4)],

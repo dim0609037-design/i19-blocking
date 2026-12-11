@@ -25,4 +25,5 @@ def run(k):
         cmd=['ffmpeg','-v','error','-y','-ss',str(ss),'-t',str(d),'-i',src,'-f','lavfi','-i','anoisesrc=color=pink:amplitude=0.006:sample_rate=48000',
              '-filter_complex',fc,'-map','[v]','-map','[a]','-t',str(d),'-c:v','libx264','-crf','18','-r','24','-c:a','aac','-ar','48000',o]
     subprocess.run(cmd,check=True); print('ok',k,flush=True)
-for k in (sys.argv[1:] or P): run(k)
+if __name__=="__main__":
+    for k in (sys.argv[1:] or P): run(k)
