@@ -20,7 +20,7 @@ def ocr_between(t0,t1,shift):
             for k,v in FIX.items(): t=t.replace(k,v)
             out.append((a-t0+shift,min(b,t1)-t0+shift,t))
     return out
-def build(name,pieces,narr,ocr,music,clipduck=0.45):
+def build(name,pieces,narr,ocr,music,clipduck=0.45,asrc=None):
     offs=[];t=0
     for p in pieces: offs.append(t); t+=dur(P+p+'.mp4')
     total=t
@@ -28,6 +28,8 @@ def build(name,pieces,narr,ocr,music,clipduck=0.45):
     open(OUTD+name+'_list.txt','w').write(''.join(f"file '{P}{p}.mp4'\n" for p in pieces))
     # clip audio
     clip=np.concatenate([dec(P+p+'.mp4')[:int(round(dur(P+p+'.mp4')*SR))] for p in pieces]); N=len(clip)
+    if asrc:  # take the cleaned clip sound the long film used (raw clips speak 'Mother:'/'Staff:' labels)
+        a=dec(asrc[0],ss=asrc[1],t=total+0.2)[:N]; clip=np.zeros_like(clip); clip[:len(a)]=a
     g=np.ones(N,np.float32); nar=np.zeros_like(clip); subs=[]
     for key,ss,ee,at in narr:
         full=dec(VO+key+'.mp3'); a=full[int(ss*SR):(int(ee*SR) if ee else len(full))]*0.95
@@ -81,7 +83,7 @@ def narr_text(k,ss,ee): return NT[(k,ss)]
 if __name__=='__main__':
     which=sys.argv[1]
     if which=='A':
-        build('Short_A_school',['A3','A4','A5','A6','A7'],[],[(14.144,51.67,0)],[('march',0,21.394,-10),('dread',21.394,60,-5)])
+        build('Short_A_school',['A3','A4','A5','A6','A7'],[],[(14.144,51.67,0)],[('march',0,21.394,-10),('dread',21.394,60,-5)],asrc=('/home/claude/ilz/edit/hook.mp4',14.144))
     if which=='B':
         o=[0,12.06,24.06,31.48]
         build('Short_B_tests',['B1','B2','B3','B4'],[('v25',5.17,None,12.06+3.2),('v26',0,None,24.06+1.4)],
